@@ -1,7 +1,8 @@
 :root { color-scheme: dark; --muted: #a0a4ad; --line: #2a2c33; --blue: #1769ff;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #000; color: #fff; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #000; }
+body { margin: 0; background: #000; overflow-wrap: anywhere; }
+fieldset, .reading > :first-child { min-width: 0; }
 .app { max-width: 520px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)); }
 h1 { font-size: 1.25rem; margin: 0; flex: 1; }
 h2 { font-size: 1.05rem; margin: 24px 0 8px; }
@@ -47,8 +48,11 @@ button:disabled { opacity: .4; cursor: default; }
 .verdict { border: 2px solid var(--line); border-radius: 14px; padding: 0 14px 14px; margin-top: 12px; }
 .verdict h2 { font-size: 1.5rem; margin-top: 12px; }
 label { display: block; margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
-input:not([type='checkbox']), select, textarea { display: block; width: 100%; margin-top: 4px; padding: 10px; min-height: 44px;
-  border-radius: 10px; border: 1px solid var(--line); background: #101115; color: #fff; }
+/* Keep fields at 16px or more: iOS Safari zooms the page when a smaller field is focused. */
+input:not([type='checkbox']), select, textarea { display: block; width: 100%; min-width: 0; max-width: 100%; margin-top: 4px; padding: 10px;
+  min-height: 44px; font-size: 16px; border-radius: 10px; border: 1px solid var(--line); background: #101115; color: #fff; }
+/* iOS gives date fields a fixed width unless the native appearance is removed. */
+input[type='date'], input[type='datetime-local'] { -webkit-appearance: none; appearance: none; }
 label.check { display: flex; gap: 10px; align-items: center; }
 input[type='checkbox'] { width: 22px; height: 22px; }
 .error { color: #ff8a80; margin: 8px 0 0; }
